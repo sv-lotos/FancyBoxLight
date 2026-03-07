@@ -5,7 +5,7 @@ Add script and CSS to site:
 <link href="/path/to/fbl.css" rel="stylesheet" />
 <script src="/path/to/fbl.js"></script>
 ```
-All elements. that responce to query selector XXX will be grouped to galery. By clicking on element, popup will open content from link, given by <b>attr</b> (<i>href</i> by default).
+All elements. that responce to query selector XXX will be grouped to gallery. By clicking on element, popup will open content from link, given by <b>attr</b> (<i>href</i> by default).
 
 Example:
 ```html
@@ -23,9 +23,9 @@ let gallery = new FancyBoxLite('.someclass', {
 });
 </script>
 ```
-In case of dynamically added elements, it can be added to galery also by:
+In case of dynamically added elements, it can be added to gallery also by:
 ```html
-//Dynamic add to galery
+//Dynamic add to gallery
 let newEl = document.querySelector('#newLink');
 gallery.addElement(newEl);
 ```
