@@ -1,5 +1,4 @@
 /*! https://github.com/sv-lotos/FancyBoxLight/ */
-
 var FancyBoxLite = (function()
 {
 	var activeInstance = null;
@@ -784,7 +783,8 @@ var FancyBoxLite = (function()
 			{
 				var thumb = element && (element.tagName === "IMG" ? element : element.querySelector("img"));
 				image.alt = thumb && thumb.alt ? thumb.alt : "";
-				imageStyle.display = "block";
+				// Keep the image hidden until its final fitted dimensions are ready.
+				imageStyle.display = "none";
 				imageStyle.cursor = "zoom-in";
 				image.src = resource.src_;
 
@@ -869,6 +869,7 @@ var FancyBoxLite = (function()
 			this.imagePanX_ = 0;
 			this.imagePanY_ = 0;
 			this.img.style.transform = "none";
+			this.img.style.display = "none";
 		}
 
 		fitImage_(preserveZoom)
@@ -922,6 +923,9 @@ var FancyBoxLite = (function()
 
 			this.clampImagePan_();
 			this.applyImageTransform_();
+
+			// Reveal only after width, height, and transform have been applied.
+			imageStyle.display = "block";
 		}
 
 		getMaxZoom_()
@@ -1026,7 +1030,7 @@ var FancyBoxLite = (function()
 			}
 
 			// Shift + wheel is reserved for slide navigation; ordinary wheel input zooms the image.
-			if (this.currentType_ === "image" && options.wheelZoom && content.contains(event.target) && !event.shiftKey)
+			if (this.currentType_ === "image" && options.wheelZoom && event.target === this.img && !event.shiftKey)
 			{
 				event.preventDefault();
 
